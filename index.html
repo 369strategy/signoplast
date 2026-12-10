@@ -926,7 +926,8 @@
       </div>
 
       <div class="contact">
-        <form class="form" id="upit" action="mailto:signoplast@signoplast.hr" method="post" enctype="text/plain" novalidate>
+        <form class="form" id="upit" action="mailto:signoplast@signoplast.hr" method="post" enctype="text/plain" novalidate data-web3forms-key="">
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field">
             <label for="f-tvrtka">Tvrtka</label>
             <input id="f-tvrtka" name="Tvrtka" type="text" autocomplete="organization" required aria-describedby="e-tvrtka">
@@ -989,7 +990,7 @@
               Pošalji upit
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h12M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
             </button>
-            <p class="form__hint">Upit se šalje iz vašeg programa za e-poštu na adresu signoplast@signoplast.hr. Podatke ne spremamo na ovoj stranici.</p>
+            <p class="form__hint" id="form-hint">Upit se šalje iz vašeg programa za e-poštu na adresu signoplast@signoplast.hr. Podatke ne spremamo na ovoj stranici.</p>
           </div>
         </form>
 

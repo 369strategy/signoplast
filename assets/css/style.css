@@ -1152,6 +1152,10 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: var(--t-sm);
 }
 .form__status[hidden] { display: none; }
+.form__status--ok { background: var(--black); color: var(--white); border-left-color: var(--black); }
+.form__status--error { border-left-width: 6px; }
+.form__status a { color: inherit; text-decoration: underline; }
+.form.is-sending button[type="submit"] { opacity: .55; cursor: progress; }
 
 .card-contact {
   padding: 26px 24px;

@@ -216,6 +216,16 @@
      ------------------------------------------------------------------ */
   var status = document.getElementById('form-status');
   var EMAIL_TO = 'signoplast@signoplast.hr';
+  // Web3Forms access key (public by design) lives on the form as data-web3forms-key.
+  // While it is empty, the form falls back to opening the visitor's e-mail program.
+  var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = form ? (form.getAttribute('data-web3forms-key') || '').trim() : '';
+  var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  var hint = document.getElementById('form-hint');
+  if (hint && ACCESS_KEY) {
+    hint.textContent = 'Upit se šalje izravno na signoplast@signoplast.hr putem usluge Web3Forms. ' +
+      'Podatke koristimo samo za odgovor na vaš upit.';
+  }
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function validateField(el) {
@@ -272,16 +282,76 @@
         get('f-poruka') || '—'
       ];
 
-      var href = 'mailto:' + EMAIL_TO +
-        '?subject=' + encodeURIComponent('Upit – ' + product) +
-        '&body=' + encodeURIComponent(lines.join('\r\n'));
+      var subject = 'Upit – ' + product;
 
-      window.location.href = href;
+      if (!ACCESS_KEY) { openMailto(subject, lines); return; }
 
-      status.hidden = false;
-      status.textContent = 'Upit je pripremljen u vašem programu za e-poštu — provjerite ga i pošaljite. ' +
-        'Ako se program nije otvorio, pišite izravno na ' + EMAIL_TO + ' ili nazovite +385 1 6600 022.';
+      // Honeypot: real visitors never see or tick this box.
+      var bot = form.querySelector('[name="botcheck"]');
+      if (bot && bot.checked) return;
+
+      submitBtn.disabled = true;
+      form.classList.add('is-sending');
+      setStatus('Šaljemo upit…');
+
+      fetch(WEB3FORMS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: subject,
+          from_name: get('f-osoba') + ' (' + get('f-tvrtka') + ')',
+          replyto: get('f-email'),
+          'Tvrtka': get('f-tvrtka'),
+          'Kontakt osoba': get('f-osoba'),
+          'E-mail': get('f-email'),
+          'Telefon': get('f-telefon') || '—',
+          'Proizvod': product,
+          'Okvirna količina': get('f-kolicina') || '—',
+          'Primjena / materijal': get('f-primjena') || '—',
+          'Poruka': get('f-poruka') || '—'
+        })
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || !data.success) throw new Error(data.message || ('HTTP ' + res.status));
+          });
+        })
+        .then(function () {
+          form.reset();
+          setStatus('Hvala! Upit je poslan. Javit ćemo vam se u najkraćem roku (radnim danom 08–16 h).', 'ok');
+        })
+        .catch(function () {
+          setStatus('Upit nije poslan zbog greške u vezi. Pokušajte ponovno, ' +
+            'pišite na ' + EMAIL_TO + ' ili nazovite +385 1 6600 022.', 'error', subject, lines);
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          form.classList.remove('is-sending');
+        });
     });
+  }
+
+  function setStatus(text, kind, subject, lines) {
+    status.hidden = false;
+    status.className = 'form__status' + (kind ? ' form__status--' + kind : '');
+    status.textContent = text;
+    if (subject) {
+      // On failure, offer the e-mail program as a fallback.
+      var a = document.createElement('a');
+      a.href = '#';
+      a.textContent = ' Otvori u programu za e-poštu';
+      a.addEventListener('click', function (ev) { ev.preventDefault(); openMailto(subject, lines); });
+      status.appendChild(a);
+    }
+  }
+
+  function openMailto(subject, lines) {
+    window.location.href = 'mailto:' + EMAIL_TO +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\r\n'));
+    setStatus('Upit je pripremljen u vašem programu za e-poštu — provjerite ga i pošaljite. ' +
+      'Ako se program nije otvorio, pišite izravno na ' + EMAIL_TO + ' ili nazovite +385 1 6600 022.');
   }
 
   /* ------------------------------------------------------------------

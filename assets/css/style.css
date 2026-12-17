@@ -370,6 +370,66 @@ a:hover { text-decoration-thickness: 2px; }
   .no-js .header-tools { display: none; }
 }
 
+/* Language switcher: HR / EN */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--f-display);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lang__current {
+  padding: 8px 4px;
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.lang__sep { color: var(--mid); }
+.lang a {
+  display: inline-block;
+  padding: 8px 4px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.lang a:hover {
+  color: var(--black);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.nav__lang { display: none; }
+
+/* Narrow desktop: tighten spacing so the nav and switcher stay on one line */
+@media (min-width: 961px) and (max-width: 1120px) {
+  .site-header__row { gap: 18px; }
+  .header-tools { gap: 12px; }
+  .nav ul { gap: 0; }
+  .nav a { white-space: nowrap; }
+}
+
+@media (max-width: 960px) {
+  .header-tools .lang { display: none; }
+  .nav .nav__lang { display: block; }
+  .nav .lang { font-size: var(--t-sm); }
+  .js .nav .nav__lang { padding-top: 10px; }
+  .js .nav .lang a,
+  .no-js .nav .lang a {
+    display: inline-block;
+    padding: 10px 6px;
+    border-bottom: 0;
+    background: none;
+    font-size: var(--t-sm);
+  }
+  .js .nav .lang__current { padding-left: 0; }
+}
+
 /* --------------------------------------------------------------------------
    Hero
    -------------------------------------------------------------------------- */

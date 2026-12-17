@@ -11,6 +11,89 @@
   root.classList.add('js');
 
   /* ------------------------------------------------------------------
+     User-facing strings, picked by <html lang>. Croatian is the default.
+     ------------------------------------------------------------------ */
+  var T = {
+    hr: {
+      filterNames: {
+        sve: 'Svi proizvodi',
+        papir: 'Papir i ambalaža',
+        drvo: 'Drvo i namještaj',
+        kalupi: 'Odvajanje kalupa'
+      },
+      filterStatus: function (name, n) { return name + ': prikazano proizvoda ' + n + '.'; },
+      hintWeb3: 'Upit se šalje izravno na signoplast.zagreb@gmail.com putem usluge Web3Forms. ' +
+        'Podatke koristimo samo za odgovor na vaš upit.',
+      invalid: 'Upit nije poslan: ispunite označena polja.',
+      labels: {
+        company: 'Tvrtka',
+        person: 'Kontakt osoba',
+        email: 'E-mail',
+        phone: 'Telefon',
+        product: 'Proizvod',
+        quantity: 'Okvirna količina',
+        application: 'Primjena / materijal',
+        message: 'Poruka'
+      },
+      subject: function (product) { return 'Upit – ' + product; },
+      sending: 'Šaljemo upit…',
+      sent: 'Hvala! Upit je poslan. Javit ćemo vam se u najkraćem roku (radnim danom 08–16 h).',
+      failed: function (to) {
+        return 'Upit nije poslan zbog greške u vezi. Pokušajte ponovno, ' +
+          'pišite na ' + to + ' ili nazovite +385 1 6600 022.';
+      },
+      openMail: ' Otvori u programu za e-poštu',
+      mailtoReady: function (to) {
+        return 'Upit je pripremljen u vašem programu za e-poštu — provjerite ga i pošaljite. ' +
+          'Ako se program nije otvorio, pišite izravno na ' + to + ' ili nazovite +385 1 6600 022.';
+      },
+      copied: 'Kopirano',
+      copiedStatus: function (text) { return 'Adresa ' + text + ' kopirana je u međuspremnik.'; },
+      copyFailed: 'Kopiranje nije uspjelo',
+      copyFailedStatus: function (text) { return 'Kopiranje nije uspjelo. Adresa je ' + text + '.'; }
+    },
+    en: {
+      filterNames: {
+        sve: 'All products',
+        papir: 'Paper and packaging',
+        drvo: 'Wood and furniture',
+        kalupi: 'Mould release'
+      },
+      filterStatus: function (name, n) { return name + ': ' + n + (n === 1 ? ' product' : ' products') + ' shown.'; },
+      hintWeb3: 'The inquiry is sent directly to signoplast.zagreb@gmail.com via the Web3Forms service. ' +
+        'We use your details only to reply to your inquiry.',
+      invalid: 'The inquiry was not sent: please complete the highlighted fields.',
+      labels: {
+        company: 'Company',
+        person: 'Contact person',
+        email: 'E-mail',
+        phone: 'Phone',
+        product: 'Product',
+        quantity: 'Approximate quantity',
+        application: 'Application / material',
+        message: 'Message'
+      },
+      subject: function (product) { return 'Inquiry (EN) – ' + product; },
+      sending: 'Sending your inquiry…',
+      sent: 'Thank you! Your inquiry has been sent. We will get back to you as soon as possible (working days 08:00–16:00).',
+      failed: function (to) {
+        return 'The inquiry was not sent because of a connection error. Please try again, ' +
+          'write to ' + to + ' or call +385 1 6600 022.';
+      },
+      openMail: ' Open in your e-mail program',
+      mailtoReady: function (to) {
+        return 'Your inquiry has been prepared in your e-mail program — please check it and send it. ' +
+          'If the program did not open, write directly to ' + to + ' or call +385 1 6600 022.';
+      },
+      copied: 'Copied',
+      copiedStatus: function (text) { return 'The address ' + text + ' has been copied to the clipboard.'; },
+      copyFailed: 'Copy failed',
+      copyFailedStatus: function (text) { return 'Copying failed. The address is ' + text + '.'; }
+    }
+  };
+  var L = T[(root.lang || 'hr').slice(0, 2).toLowerCase()] || T.hr;
+
+  /* ------------------------------------------------------------------
      Preloader: fade out once the page has loaded (never longer than ~1 s)
      ------------------------------------------------------------------ */
   var startedAt = (window.performance && performance.now) ? performance.now() : 0;
@@ -140,12 +223,7 @@
   var cards = document.querySelectorAll('.card[data-cat]');
   var groups = document.querySelectorAll('[data-group]');
   var filterStatus = document.getElementById('filter-status');
-  var filterNames = {
-    sve: 'Svi proizvodi',
-    papir: 'Papir i ambalaža',
-    drvo: 'Drvo i namještaj',
-    kalupi: 'Odvajanje kalupa'
-  };
+  var filterNames = L.filterNames;
 
   function applyFilter(key) {
     var shown = 0;
@@ -161,7 +239,7 @@
       group.hidden = !group.querySelector('.card:not([hidden])');
     });
     if (filterStatus) {
-      filterStatus.textContent = filterNames[key] + ': prikazano proizvoda ' + shown + '.';
+      filterStatus.textContent = L.filterStatus(filterNames[key], shown);
     }
   }
 
@@ -181,7 +259,7 @@
   });
 
   /* ------------------------------------------------------------------
-     "Upit za ovaj proizvod" → preselect product in the form
+     "Upit za ovaj proizvod" / "Inquire about this product" → preselect product in the form
      ------------------------------------------------------------------ */
   var form = document.getElementById('upit');
   var productSelect = document.getElementById('f-proizvod');
@@ -223,8 +301,7 @@
   var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   var hint = document.getElementById('form-hint');
   if (hint && ACCESS_KEY) {
-    hint.textContent = 'Upit se šalje izravno na signoplast.zagreb@gmail.com putem usluge Web3Forms. ' +
-      'Podatke koristimo samo za odgovor na vaš upit.';
+    hint.textContent = L.hintWeb3;
   }
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -262,27 +339,28 @@
 
       if (firstInvalid) {
         status.hidden = false;
-        status.textContent = 'Upit nije poslan: ispunite označena polja.';
+        status.textContent = L.invalid;
         firstInvalid.focus();
         return;
       }
 
       var get = function (id) { return document.getElementById(id).value.trim(); };
       var product = get('f-proizvod');
+      var lab = L.labels;
       var lines = [
-        'Tvrtka: ' + get('f-tvrtka'),
-        'Kontakt osoba: ' + get('f-osoba'),
-        'E-mail: ' + get('f-email'),
-        'Telefon: ' + (get('f-telefon') || '—'),
-        'Proizvod: ' + product,
-        'Okvirna količina: ' + (get('f-kolicina') || '—'),
-        'Primjena / materijal: ' + (get('f-primjena') || '—'),
+        lab.company + ': ' + get('f-tvrtka'),
+        lab.person + ': ' + get('f-osoba'),
+        lab.email + ': ' + get('f-email'),
+        lab.phone + ': ' + (get('f-telefon') || '—'),
+        lab.product + ': ' + product,
+        lab.quantity + ': ' + (get('f-kolicina') || '—'),
+        lab.application + ': ' + (get('f-primjena') || '—'),
         '',
-        'Poruka:',
+        lab.message + ':',
         get('f-poruka') || '—'
       ];
 
-      var subject = 'Upit – ' + product;
+      var subject = L.subject(product);
 
       if (!ACCESS_KEY) { openMailto(subject, lines); return; }
 
@@ -292,25 +370,27 @@
 
       submitBtn.disabled = true;
       form.classList.add('is-sending');
-      setStatus('Šaljemo upit…');
+      setStatus(L.sending);
+
+      var payload = {
+        access_key: ACCESS_KEY,
+        subject: subject,
+        from_name: get('f-osoba') + ' (' + get('f-tvrtka') + ')',
+        replyto: get('f-email')
+      };
+      payload[lab.company] = get('f-tvrtka');
+      payload[lab.person] = get('f-osoba');
+      payload[lab.email] = get('f-email');
+      payload[lab.phone] = get('f-telefon') || '—';
+      payload[lab.product] = product;
+      payload[lab.quantity] = get('f-kolicina') || '—';
+      payload[lab.application] = get('f-primjena') || '—';
+      payload[lab.message] = get('f-poruka') || '—';
 
       fetch(WEB3FORMS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: subject,
-          from_name: get('f-osoba') + ' (' + get('f-tvrtka') + ')',
-          replyto: get('f-email'),
-          'Tvrtka': get('f-tvrtka'),
-          'Kontakt osoba': get('f-osoba'),
-          'E-mail': get('f-email'),
-          'Telefon': get('f-telefon') || '—',
-          'Proizvod': product,
-          'Okvirna količina': get('f-kolicina') || '—',
-          'Primjena / materijal': get('f-primjena') || '—',
-          'Poruka': get('f-poruka') || '—'
-        })
+        body: JSON.stringify(payload)
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
@@ -319,11 +399,10 @@
         })
         .then(function () {
           form.reset();
-          setStatus('Hvala! Upit je poslan. Javit ćemo vam se u najkraćem roku (radnim danom 08–16 h).', 'ok');
+          setStatus(L.sent, 'ok');
         })
         .catch(function () {
-          setStatus('Upit nije poslan zbog greške u vezi. Pokušajte ponovno, ' +
-            'pišite na ' + EMAIL_TO + ' ili nazovite +385 1 6600 022.', 'error', subject, lines);
+          setStatus(L.failed(EMAIL_TO), 'error', subject, lines);
         })
         .then(function () {
           submitBtn.disabled = false;
@@ -340,7 +419,7 @@
       // On failure, offer the e-mail program as a fallback.
       var a = document.createElement('a');
       a.href = '#';
-      a.textContent = ' Otvori u programu za e-poštu';
+      a.textContent = L.openMail;
       a.addEventListener('click', function (ev) { ev.preventDefault(); openMailto(subject, lines); });
       status.appendChild(a);
     }
@@ -350,8 +429,7 @@
     window.location.href = 'mailto:' + EMAIL_TO +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\r\n'));
-    setStatus('Upit je pripremljen u vašem programu za e-poštu — provjerite ga i pošaljite. ' +
-      'Ako se program nije otvorio, pišite izravno na ' + EMAIL_TO + ' ili nazovite +385 1 6600 022.');
+    setStatus(L.mailtoReady(EMAIL_TO));
   }
 
   /* ------------------------------------------------------------------
@@ -386,12 +464,12 @@
         : fallbackCopy(text);
 
       copy.then(function () {
-        btn.textContent = 'Kopirano';
+        btn.textContent = L.copied;
         btn.classList.add('is-copied');
-        copyStatus.textContent = 'Adresa ' + text + ' kopirana je u međuspremnik.';
+        copyStatus.textContent = L.copiedStatus(text);
       }, function () {
-        btn.textContent = 'Kopiranje nije uspjelo';
-        copyStatus.textContent = 'Kopiranje nije uspjelo. Adresa je ' + text + '.';
+        btn.textContent = L.copyFailed;
+        copyStatus.textContent = L.copyFailedStatus(text);
       }).then(function () {
         clearTimeout(timer);
         timer = setTimeout(function () {

@@ -1,0 +1,29 @@
+# SIGNOPLAST d.o.o.
+
+> Hrvatski proizvođač industrijskih disperzijskih PVAc (PVA) ljepila i odjeljivača za kalupe iz Zagreba, s tradicijom od 1964. Ljepila za papir, karton, ambalažu, kaširanje, etiketiranje, uvez knjiga, drvo i namještaj te proizvodnju grafitnih olovaka; pakiranje u PP kantama od 20 kg ili po dogovoru. B2B, ponude na upit.
+> Croatian manufacturer (Zagreb, since 1964) of industrial PVAc (PVA) dispersion glues and mould release agents. Adhesives for paper, board and packaging, laminating, labelling, bookbinding, wood and furniture, and graphite pencil production; 20 kg PP buckets or as agreed. B2B, quotes on request.
+
+Base URL: https://369strategy.github.io/signoplast/
+
+Tvrtka / Company: SIGNOPLAST d.o.o. za proizvodnju i promet kemijskih proizvoda, Sajmišna cesta 6, 10000 Zagreb, Hrvatska / Croatia. OIB 83794797443.
+Kontakt / Contact: +385 1 6600 022, +385 1 6692 927, signoplast.zagreb@gmail.com. Pon–pet / Mon–Fri 08:00–16:00.
+Tehnički list (TDS) i sigurnosno-tehnički list (STL/SDS) dostupni su na upit. / Technical and safety data sheets are available on request.
+
+## Stranice / Pages
+- [Početna (HR)](https://369strategy.github.io/signoplast/): proizvodi, tehnički podaci, česta pitanja, upit za ponudu
+- [Home (EN)](https://369strategy.github.io/signoplast/en/): products, technical data, FAQ, request a quote
+
+## PVAc ljepila / PVAc glues
+- [SIGNOKOL L](https://369strategy.github.io/signoplast/#proizvodi): papir i karton — kartonska ambalaža, papirnate vrećice, kaširanje, etiketiranje, uvez knjiga; suha tvar 45 ± 2 %, viskoznost 8000–10000 mPa·s
+- [SIGNOKOL L-3](https://369strategy.github.io/signoplast/#proizvodi): upojne i lakirane površine, kartonska ambalaža; suha tvar 33 ± 2 %, viskoznost 1500 ± 500 mPa·s
+- [SIGNOKOL V-2](https://369strategy.github.io/signoplast/#proizvodi): papirna galanterija, upojne i lakirane površine; suha tvar 42 ± 2 %, viskoznost 9500 ± 1000 mPa·s
+- [SIGNOKOL HE/L](https://369strategy.github.io/signoplast/#proizvodi): papir, karton, zatvaranje plastificirane (PE, PP) ambalaže; suha tvar 50 ± 2 %, viskoznost 2500–3500 mPa·s
+- [SIGNOKOL HE/N](https://369strategy.github.io/signoplast/#proizvodi): papir, karton, plastificirane i lakirane kutije i vrećice; suha tvar 49 ± 2 %, viskoznost 2000–3000 mPa·s
+- [SIGNOFIX H](https://369strategy.github.io/signoplast/#proizvodi): plastificirana i lakirana ambalaža, karton do 200 g/m²; suha tvar 46 ± 2 %
+- [SIGNOFIX O](https://369strategy.github.io/signoplast/#proizvodi): drvo u proizvodnji grafitnih olovaka; suha tvar 46 ± 2 %, viskoznost 9500 ± 1000 mPa·s
+- [SIGNOLES](https://369strategy.github.io/signoplast/#proizvodi): drvo i namještaj, stolarski radovi, otporno na vlagu; suha tvar 46 ± 2 %, viskoznost 9000–12000 mPa·s
+
+## Odjeljivači za kalupe / Mould release agents
+- [Voštani odjeljivač](https://369strategy.github.io/signoplast/#proizvodi): voštani odjeljivač za poliesterske kalupe (wax release agent for polyester moulds); zapaljivo / flammable
+- [Signoodjeljivač vodotopivi](https://369strategy.github.io/signoplast/#proizvodi): PVA odjeljivač na bazi polivinil-alkohola, pere se vodom (water-soluble PVA release agent)
+- [HI-FI Silplast spray](https://369strategy.github.io/signoplast/#proizvodi): silikonski sprej za odvajanje plastičnih i gumenih proizvoda od kalupa, 400 ml (silicone mould release spray)

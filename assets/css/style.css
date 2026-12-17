@@ -1113,6 +1113,64 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* --------------------------------------------------------------------------
+   Česta pitanja (FAQ) — same disclosure language as .more
+   -------------------------------------------------------------------------- */
+
+.faq {
+  max-width: 920px;
+  border-top: 1px solid var(--black);
+}
+
+.faq__item { border-bottom: 1px solid var(--rule); }
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 56px;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "";
+  width: 14px; height: 14px;
+  flex: none;
+  background:
+    linear-gradient(var(--black), var(--black)) center / 14px 2px no-repeat,
+    linear-gradient(var(--black), var(--black)) center / 2px 14px no-repeat;
+  transition: transform .25s var(--ease);
+}
+.faq__item[open] summary::after {
+  background: linear-gradient(var(--black), var(--black)) center / 14px 2px no-repeat;
+  transform: rotate(180deg);
+}
+
+.faq__q {
+  font-size: var(--t-md);
+  line-height: 1.25;
+}
+.faq__item summary:hover .faq__q {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.faq__a {
+  max-width: 46em;
+  padding: 0 0 22px;
+  font-size: var(--t-base);
+}
+.js .faq__item[open] .faq__a { animation: open .3s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__item summary::after { transition: none; }
+  .js .faq__item[open] .faq__a { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
    Kontakt
    -------------------------------------------------------------------------- */
 

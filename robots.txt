@@ -1,2 +1,8 @@
+# Crawlers read robots.txt only at the root of a host, so this file takes effect
+# once the site is served from its own domain (www.signoplast.hr). All crawlers,
+# including search and AI assistants (Googlebot, Bingbot, OAI-SearchBot,
+# ChatGPT-User, GPTBot, Claude-SearchBot, PerplexityBot, Applebot), are allowed.
 User-agent: *
 Allow: /
+
+Sitemap: https://369strategy.github.io/signoplast/sitemap.xml

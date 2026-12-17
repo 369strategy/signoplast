@@ -215,7 +215,7 @@
      Inquiry form → mailto:
      ------------------------------------------------------------------ */
   var status = document.getElementById('form-status');
-  var EMAIL_TO = 'signoplast@signoplast.hr';
+  var EMAIL_TO = 'signoplast.zagreb@gmail.com';
   // Web3Forms access key (public by design) lives on the form as data-web3forms-key.
   // While it is empty, the form falls back to opening the visitor's e-mail program.
   var WEB3FORMS_URL = 'https://api.web3forms.com/submit';
@@ -223,7 +223,7 @@
   var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
   var hint = document.getElementById('form-hint');
   if (hint && ACCESS_KEY) {
-    hint.textContent = 'Upit se šalje izravno na signoplast@signoplast.hr putem usluge Web3Forms. ' +
+    hint.textContent = 'Upit se šalje izravno na signoplast.zagreb@gmail.com putem usluge Web3Forms. ' +
       'Podatke koristimo samo za odgovor na vaš upit.';
   }
   var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

@@ -12,6 +12,9 @@ Tehnički list (TDS) i sigurnosno-tehnički list (STL/SDS) dostupni su na upit. 
 ## Stranice / Pages
 - [Početna (HR)](https://369strategy.github.io/signoplast/): proizvodi, tehnički podaci, česta pitanja, upit za ponudu
 - [Home (EN)](https://369strategy.github.io/signoplast/en/): products, technical data, FAQ, request a quote
+- [Startseite (DE)](https://369strategy.github.io/signoplast/de/): Produkte, technische Daten, häufige Fragen, Anfrage
+- [Accueil (FR)](https://369strategy.github.io/signoplast/fr/) : produits, données techniques, questions fréquentes, demande de devis
+- [Home (IT)](https://369strategy.github.io/signoplast/it/): prodotti, dati tecnici, domande frequenti, richiesta di offerta
 
 ## PVAc ljepila / PVAc glues
 - [SIGNOKOL L](https://369strategy.github.io/signoplast/#proizvodi): papir i karton — kartonska ambalaža, papirnate vrećice, kaširanje, etiketiranje, uvez knjiga; suha tvar 45 ± 2 %, viskoznost 8000–10000 mPa·s

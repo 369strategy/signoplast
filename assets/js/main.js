@@ -89,6 +89,120 @@
       copiedStatus: function (text) { return 'The address ' + text + ' has been copied to the clipboard.'; },
       copyFailed: 'Copy failed',
       copyFailedStatus: function (text) { return 'Copying failed. The address is ' + text + '.'; }
+    },
+    de: {
+      filterNames: {
+        sve: 'Alle Produkte',
+        papir: 'Papier und Verpackung',
+        drvo: 'Holz und Möbel',
+        kalupi: 'Formtrennmittel'
+      },
+      filterStatus: function (name, n) { return name + ': ' + n + (n === 1 ? ' Produkt' : ' Produkte') + ' angezeigt.'; },
+      hintWeb3: 'Die Anfrage wird über den Dienst Web3Forms direkt an signoplast.zagreb@gmail.com gesendet. ' +
+        'Wir verwenden Ihre Angaben nur zur Beantwortung Ihrer Anfrage.',
+      invalid: 'Die Anfrage wurde nicht gesendet: Bitte füllen Sie die markierten Felder aus.',
+      labels: {
+        company: 'Firma',
+        person: 'Ansprechpartner',
+        email: 'E-Mail',
+        phone: 'Telefon',
+        product: 'Produkt',
+        quantity: 'Ungefähre Menge',
+        application: 'Anwendung / Material',
+        message: 'Nachricht'
+      },
+      subject: function (product) { return 'Anfrage (DE) – ' + product; },
+      sending: 'Ihre Anfrage wird gesendet…',
+      sent: 'Vielen Dank! Ihre Anfrage wurde gesendet. Wir melden uns so bald wie möglich (werktags 08:00–16:00 Uhr).',
+      failed: function (to) {
+        return 'Die Anfrage wurde wegen eines Verbindungsfehlers nicht gesendet. Bitte versuchen Sie es erneut, ' +
+          'schreiben Sie an ' + to + ' oder rufen Sie +385 1 6600 022 an.';
+      },
+      openMail: ' In Ihrem E-Mail-Programm öffnen',
+      mailtoReady: function (to) {
+        return 'Ihre Anfrage wurde in Ihrem E-Mail-Programm vorbereitet. Bitte prüfen und senden Sie sie. ' +
+          'Falls sich das Programm nicht geöffnet hat, schreiben Sie direkt an ' + to + ' oder rufen Sie +385 1 6600 022 an.';
+      },
+      copied: 'Kopiert',
+      copiedStatus: function (text) { return 'Die Adresse ' + text + ' wurde in die Zwischenablage kopiert.'; },
+      copyFailed: 'Kopieren fehlgeschlagen',
+      copyFailedStatus: function (text) { return 'Kopieren fehlgeschlagen. Die Adresse lautet ' + text + '.'; }
+    },
+    fr: {
+      filterNames: {
+        sve: 'Tous les produits',
+        papir: 'Papier et emballage',
+        drvo: 'Bois et meubles',
+        kalupi: 'Agents de démoulage'
+      },
+      filterStatus: function (name, n) { return name + ' : ' + n + (n === 1 ? ' produit affiché.' : ' produits affichés.'); },
+      hintWeb3: 'La demande est envoyée directement à signoplast.zagreb@gmail.com via le service Web3Forms. ' +
+        'Nous utilisons vos données uniquement pour répondre à votre demande.',
+      invalid: 'La demande n’a pas été envoyée : veuillez remplir les champs signalés.',
+      labels: {
+        company: 'Société',
+        person: 'Personne de contact',
+        email: 'E-mail',
+        phone: 'Téléphone',
+        product: 'Produit',
+        quantity: 'Quantité approximative',
+        application: 'Application / matériau',
+        message: 'Message'
+      },
+      subject: function (product) { return 'Demande (FR) – ' + product; },
+      sending: 'Envoi de votre demande…',
+      sent: 'Merci ! Votre demande a été envoyée. Nous vous répondrons dans les meilleurs délais (jours ouvrés, 8 h – 16 h).',
+      failed: function (to) {
+        return 'La demande n’a pas été envoyée en raison d’une erreur de connexion. Veuillez réessayer, ' +
+          'écrire à ' + to + ' ou appeler le +385 1 6600 022.';
+      },
+      openMail: ' Ouvrir dans votre messagerie',
+      mailtoReady: function (to) {
+        return 'Votre demande a été préparée dans votre messagerie : vérifiez-la puis envoyez-la. ' +
+          'Si la messagerie ne s’est pas ouverte, écrivez directement à ' + to + ' ou appelez le +385 1 6600 022.';
+      },
+      copied: 'Copié',
+      copiedStatus: function (text) { return 'L’adresse ' + text + ' a été copiée dans le presse-papiers.'; },
+      copyFailed: 'Échec de la copie',
+      copyFailedStatus: function (text) { return 'La copie a échoué. L’adresse est ' + text + '.'; }
+    },
+    it: {
+      filterNames: {
+        sve: 'Tutti i prodotti',
+        papir: 'Carta e imballaggi',
+        drvo: 'Legno e mobili',
+        kalupi: 'Distaccanti per stampi'
+      },
+      filterStatus: function (name, n) { return name + ': ' + n + (n === 1 ? ' prodotto visualizzato.' : ' prodotti visualizzati.'); },
+      hintWeb3: 'La richiesta viene inviata direttamente a signoplast.zagreb@gmail.com tramite il servizio Web3Forms. ' +
+        'Utilizziamo i suoi dati solo per rispondere alla richiesta.',
+      invalid: 'La richiesta non è stata inviata: compili i campi evidenziati.',
+      labels: {
+        company: 'Azienda',
+        person: 'Referente',
+        email: 'E-mail',
+        phone: 'Telefono',
+        product: 'Prodotto',
+        quantity: 'Quantità indicativa',
+        application: 'Impiego / materiale',
+        message: 'Messaggio'
+      },
+      subject: function (product) { return 'Richiesta (IT) – ' + product; },
+      sending: 'Invio della richiesta…',
+      sent: 'Grazie! La richiesta è stata inviata. La ricontatteremo al più presto (giorni lavorativi, 8:00–16:00).',
+      failed: function (to) {
+        return 'La richiesta non è stata inviata a causa di un errore di connessione. Riprovi, ' +
+          'scriva a ' + to + ' o chiami il +385 1 6600 022.';
+      },
+      openMail: ' Apri nel programma di posta',
+      mailtoReady: function (to) {
+        return 'La richiesta è stata preparata nel suo programma di posta: la controlli e la invii. ' +
+          'Se il programma non si è aperto, scriva direttamente a ' + to + ' o chiami il +385 1 6600 022.';
+      },
+      copied: 'Copiato',
+      copiedStatus: function (text) { return 'L’indirizzo ' + text + ' è stato copiato negli appunti.'; },
+      copyFailedStatus: function (text) { return 'Copia non riuscita. L’indirizzo è ' + text + '.'; },
+      copyFailed: 'Copia non riuscita'
     }
   };
   var L = T[(root.lang || 'hr').slice(0, 2).toLowerCase()] || T.hr;
@@ -159,7 +273,7 @@
         toggle.focus();
       }
     });
-    var desktop = window.matchMedia('(min-width: 961px)');
+    var desktop = window.matchMedia('(min-width: 1181px)');
     if (desktop.addEventListener) {
       desktop.addEventListener('change', function (mq) { if (mq.matches) setMenu(false); });
     }

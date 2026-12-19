@@ -4,16 +4,52 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://369strategy.github.io/signoplast/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="hr" href="https://369strategy.github.io/signoplast/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://369strategy.github.io/signoplast/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://369strategy.github.io/signoplast/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://369strategy.github.io/signoplast/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://369strategy.github.io/signoplast/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://369strategy.github.io/signoplast/"/>
   </url>
   <url>
     <loc>https://369strategy.github.io/signoplast/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="hr" href="https://369strategy.github.io/signoplast/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://369strategy.github.io/signoplast/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://369strategy.github.io/signoplast/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://369strategy.github.io/signoplast/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://369strategy.github.io/signoplast/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://369strategy.github.io/signoplast/"/>
+  </url>
+  <url>
+    <loc>https://369strategy.github.io/signoplast/de/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://369strategy.github.io/signoplast/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://369strategy.github.io/signoplast/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://369strategy.github.io/signoplast/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://369strategy.github.io/signoplast/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://369strategy.github.io/signoplast/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://369strategy.github.io/signoplast/"/>
+  </url>
+  <url>
+    <loc>https://369strategy.github.io/signoplast/fr/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://369strategy.github.io/signoplast/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://369strategy.github.io/signoplast/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://369strategy.github.io/signoplast/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://369strategy.github.io/signoplast/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://369strategy.github.io/signoplast/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://369strategy.github.io/signoplast/"/>
+  </url>
+  <url>
+    <loc>https://369strategy.github.io/signoplast/it/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://369strategy.github.io/signoplast/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://369strategy.github.io/signoplast/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://369strategy.github.io/signoplast/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://369strategy.github.io/signoplast/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://369strategy.github.io/signoplast/it/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://369strategy.github.io/signoplast/"/>
   </url>
 </urlset>

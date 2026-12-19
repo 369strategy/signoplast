@@ -642,4 +642,71 @@
      ------------------------------------------------------------------ */
   var year = document.getElementById('godina');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  /* ------------------------------------------------------------------
+     Language suggestion: if the browser prefers another language the
+     site offers, show a small bar in that language. Never redirects.
+     Once the visitor picks a language (bar or dropdown) or closes the
+     bar, it does not come back (remembered in localStorage).
+     ------------------------------------------------------------------ */
+  var HINT_KEY = 'signoplast-lang';
+  var HINT = {
+    hr: { text: 'Ova stranica dostupna je i na hrvatskom.', go: 'Prikaži na hrvatskom', close: 'Zatvori', flag: 'hr' },
+    en: { text: 'This page is also available in English.', go: 'View in English', close: 'Close', flag: 'gb' },
+    de: { text: 'Diese Seite gibt es auch auf Deutsch.', go: 'Auf Deutsch anzeigen', close: 'Schließen', flag: 'de' },
+    fr: { text: 'Cette page existe aussi en français.', go: 'Afficher en français', close: 'Fermer', flag: 'fr' },
+    it: { text: 'Questa pagina è disponibile anche in italiano.', go: 'Visualizza in italiano', close: 'Chiudi', flag: 'it' }
+  };
+  function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) { return null; } }
+
+  // A language picked in the dropdown counts as a choice
+  Array.prototype.forEach.call(langLinks, function (a) {
+    a.addEventListener('click', function () { store(HINT_KEY, a.getAttribute('hreflang')); });
+  });
+
+  (function suggestLanguage() {
+    var pageLang = (root.lang || 'hr').slice(0, 2).toLowerCase();
+    if (store(HINT_KEY)) return;                                   // already chose or closed
+    if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent || '')) return;
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    var want = null;
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i]).slice(0, 2).toLowerCase();
+      if (HINT[code]) { want = code; break; }                      // first language we offer
+    }
+    if (!want || want === pageLang) return;
+    var link = document.querySelector('.lang-dd__list a[hreflang="' + want + '"]');
+    if (!link) return;
+    var h = HINT[want];
+    var flagSrc = link.querySelector('img') ? link.querySelector('img').getAttribute('src') : '';
+
+    var bar = document.createElement('div');
+    bar.className = 'lang-hint';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', h.go);
+    bar.lang = want;
+    bar.innerHTML =
+      (flagSrc ? '<img class="lang-dd__flag" src="' + flagSrc + '" alt="" width="21" height="14">' : '') +
+      '<p class="lang-hint__text"></p>' +
+      '<a class="lang-hint__go btn btn--sm"></a>' +
+      '<button class="lang-hint__close" type="button"><span aria-hidden="true">×</span></button>';
+    bar.querySelector('.lang-hint__text').textContent = h.text;
+    var go = bar.querySelector('.lang-hint__go');
+    go.textContent = h.go;
+    go.href = link.getAttribute('href') + (location.hash || '');
+    go.hreflang = want;
+    var close = bar.querySelector('.lang-hint__close');
+    close.setAttribute('aria-label', h.close);
+
+    go.addEventListener('click', function () { store(HINT_KEY, want); });
+    close.addEventListener('click', function () {
+      store(HINT_KEY, pageLang);
+      bar.classList.remove('is-shown');
+      setTimeout(function () { bar.remove(); }, 300);
+    });
+
+    document.body.appendChild(bar);
+    // Appear after the preloader has gone
+    setTimeout(function () { bar.classList.add('is-shown'); }, 900);
+  })();
 })();

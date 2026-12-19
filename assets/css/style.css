@@ -367,44 +367,84 @@ a:hover { text-decoration-thickness: 2px; }
   .no-js .nav a { padding-left: 0; padding-right: 16px; }
   .no-js .nav { margin-left: 0; width: 100%; }
   .no-js .nav ul { flex-wrap: wrap; }
-  .no-js .header-tools { display: none; }
+  .no-js .header-tools .btn { display: none; }
 }
 
-/* Language switcher: HR / EN / DE / FR / IT */
-.lang {
+/* Language dropdown with flags (details/summary: works with keyboard and without JS) */
+.lang-dd { position: relative; flex: none; }
+.lang-dd__btn {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 7px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1.5px solid var(--rule);
+  background: var(--white);
+  color: var(--black);
   font-family: var(--f-display);
   font-size: var(--t-xs);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: .04em;
   line-height: 1;
-  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: border-color .2s var(--ease);
 }
-.lang__current {
-  padding: 8px 4px;
-  font-weight: 700;
-  color: var(--black);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+.lang-dd__btn::-webkit-details-marker { display: none; }
+.lang-dd__btn::marker { content: ""; }
+.lang-dd__btn:hover,
+.lang-dd[open] .lang-dd__btn { border-color: var(--black); }
+.lang-dd__btn:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+.lang-dd__flag {
+  flex: none;
+  width: 21px;
+  height: 14px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .14);
 }
-.lang__sep { color: var(--mid); }
-.lang a {
-  display: inline-block;
-  padding: 8px 4px;
-  color: var(--muted);
+.lang-dd__chev { width: 10px; height: 10px; transition: transform .2s var(--ease); }
+.lang-dd[open] .lang-dd__chev { transform: rotate(180deg); }
+.lang-dd__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 110;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .12);
+}
+.lang-dd[open] .lang-dd__list { animation: lang-dd-in .18s var(--ease); }
+@keyframes lang-dd-in { from { opacity: 0; transform: translateY(-4px); } }
+.lang-dd__list a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 16px;
+  color: var(--ink);
+  font-size: var(--t-sm);
   text-decoration: none;
+  transition: background-color .15s;
 }
-.lang a:hover {
-  color: var(--black);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+.lang-dd__list a:hover,
+.lang-dd__list a:focus-visible { background: var(--ash); outline: none; }
+.lang-dd__list a[aria-current] { font-weight: 700; color: var(--black); }
+.lang-dd__code {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--muted);
+  font-family: var(--f-display);
+  font-size: var(--t-xs);
+  letter-spacing: .04em;
 }
-
-.nav__lang { display: none; }
+.lang-dd__list a[aria-current] .lang-dd__code { color: var(--black); }
+@media (prefers-reduced-motion: reduce) {
+  .lang-dd[open] .lang-dd__list { animation: none; }
+}
 
 /* Narrow desktop: tighten spacing so the nav and switcher stay on one line */
 @media (min-width: 1181px) and (max-width: 1280px) {
@@ -414,20 +454,11 @@ a:hover { text-decoration-thickness: 2px; }
   .nav a { white-space: nowrap; }
 }
 
+/* Menu folded: language button sits left of the menu button */
 @media (max-width: 1180px) {
-  .header-tools .lang { display: none; }
-  .nav .nav__lang { display: block; }
-  .nav .lang { font-size: var(--t-sm); }
-  .js .nav .nav__lang { padding-top: 10px; }
-  .js .nav .lang a,
-  .no-js .nav .lang a {
-    display: inline-block;
-    padding: 10px 6px;
-    border-bottom: 0;
-    background: none;
-    font-size: var(--t-sm);
-  }
-  .js .nav .lang__current { padding-left: 0; }
+  .header-tools { order: 1; margin-left: auto; gap: 10px; }
+  .menu-toggle { order: 2; margin-left: 0; }
+  .lang-dd__btn { height: 44px; }
 }
 
 /* --------------------------------------------------------------------------

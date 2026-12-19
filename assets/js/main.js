@@ -250,12 +250,39 @@
   }
 
   /* ------------------------------------------------------------------
+     Language dropdown (<details>): close on outside click and Escape
+     ------------------------------------------------------------------ */
+  var langDd = document.querySelectorAll('.lang-dd');
+  function closeLangDd(except) {
+    Array.prototype.forEach.call(langDd, function (d) { if (d !== except) d.open = false; });
+  }
+  if (langDd.length) {
+    document.addEventListener('click', function (e) {
+      Array.prototype.forEach.call(langDd, function (d) {
+        if (d.open && !d.contains(e.target)) d.open = false;
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      Array.prototype.forEach.call(langDd, function (d) {
+        if (d.open) { d.open = false; d.querySelector('summary').focus(); }
+      });
+    });
+    Array.prototype.forEach.call(langDd, function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open && toggle && nav) setMenu(false);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Mobile menu
      ------------------------------------------------------------------ */
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('glavni-izbornik');
 
   function setMenu(open) {
+    if (open) closeLangDd();
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
   }

@@ -370,15 +370,17 @@ a:hover { text-decoration-thickness: 2px; }
   .no-js .header-tools .btn { display: none; }
 }
 
-/* Language dropdown with flags (details/summary: works with keyboard and without JS) */
+/* Language dropdown with flags: button + list (script toggles .is-open) */
 .lang-dd { position: relative; flex: none; }
 .lang-dd__btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   height: 40px;
-  padding: 0 10px;
+  margin: 0;
+  padding: 0 10px 0 11px;
   border: 1.5px solid var(--rule);
+  border-radius: 0;
   background: var(--white);
   color: var(--black);
   font-family: var(--f-display);
@@ -386,31 +388,33 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 700;
   letter-spacing: .04em;
   line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  list-style: none;
-  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
   transition: border-color .2s var(--ease);
 }
-.lang-dd__btn::-webkit-details-marker { display: none; }
-.lang-dd__btn::marker { content: ""; }
 .lang-dd__btn:hover,
-.lang-dd[open] .lang-dd__btn { border-color: var(--black); }
+.lang-dd.is-open .lang-dd__btn { border-color: var(--black); }
 .lang-dd__btn:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
 .lang-dd__flag {
+  display: block;
   flex: none;
   width: 21px;
   height: 14px;
+  max-width: none;
   object-fit: cover;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .14);
 }
-.lang-dd__chev { width: 10px; height: 10px; transition: transform .2s var(--ease); }
-.lang-dd[open] .lang-dd__chev { transform: rotate(180deg); }
+.lang-dd__chev { display: block; flex: none; width: 10px; height: 10px; transition: transform .2s var(--ease); }
+.lang-dd.is-open .lang-dd__chev { transform: rotate(180deg); }
 .lang-dd__list {
+  display: none;
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
   z-index: 110;
-  min-width: 190px;
+  width: 200px;
   margin: 0;
   padding: 6px 0;
   list-style: none;
@@ -418,32 +422,42 @@ a:hover { text-decoration-thickness: 2px; }
   border: 1.5px solid var(--black);
   box-shadow: 0 14px 30px rgba(0, 0, 0, .12);
 }
-.lang-dd[open] .lang-dd__list { animation: lang-dd-in .18s var(--ease); }
-@keyframes lang-dd-in { from { opacity: 0; transform: translateY(-4px); } }
+.lang-dd.is-open .lang-dd__list { display: block; animation: lang-dd-in .16s var(--ease); }
+/* Unfolds downwards; stays fully opaque so nothing shows through */
+@keyframes lang-dd-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.lang-dd__list li { margin: 0; padding: 0; }
+.lang-dd__list li::before { content: none; }
 .lang-dd__list a {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 16px;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 16px;
   color: var(--ink);
   font-size: var(--t-sm);
+  line-height: 1.2;
   text-decoration: none;
   transition: background-color .15s;
 }
 .lang-dd__list a:hover,
 .lang-dd__list a:focus-visible { background: var(--ash); outline: none; }
-.lang-dd__list a[aria-current] { font-weight: 700; color: var(--black); }
+.lang-dd__name { flex: 1 1 auto; }
+.lang-dd__list a[aria-current] { color: var(--black); font-weight: 700; }
 .lang-dd__code {
-  margin-left: auto;
-  padding-left: 12px;
+  flex: none;
   color: var(--muted);
   font-family: var(--f-display);
   font-size: var(--t-xs);
+  font-weight: 600;
   letter-spacing: .04em;
+  line-height: 1;
 }
 .lang-dd__list a[aria-current] .lang-dd__code { color: var(--black); }
+/* Without JavaScript: open on hover or keyboard focus */
+.no-js .lang-dd:hover .lang-dd__list,
+.no-js .lang-dd:focus-within .lang-dd__list { display: block; }
 @media (prefers-reduced-motion: reduce) {
-  .lang-dd[open] .lang-dd__list { animation: none; }
+  .lang-dd.is-open .lang-dd__list { animation: none; }
 }
 
 /* Narrow desktop: tighten spacing so the nav and switcher stay on one line */
@@ -460,6 +474,16 @@ a:hover { text-decoration-thickness: 2px; }
   .menu-toggle { order: 2; margin-left: 0; }
   .lang-dd__btn { height: 44px; }
 }
+
+/* Small phones: flag + arrow only, slightly smaller logo, so the bar never overflows */
+@media (max-width: 400px) {
+  .brand img { height: 22px; }
+  .site-header.is-condensed .brand img { height: 20px; }
+  .header-tools { gap: 8px; }
+  .lang-dd__btn { gap: 6px; padding: 0 9px; }
+  .lang-dd__btn > span[aria-hidden="true"] { display: none; }
+}
+
 
 /* --------------------------------------------------------------------------
    Hero

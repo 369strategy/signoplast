@@ -250,28 +250,44 @@
   }
 
   /* ------------------------------------------------------------------
-     Language dropdown (<details>): close on outside click and Escape
+     Language dropdown: button toggles the list; closes on outside
+     click, Escape and Tab-away; arrow keys move between languages
      ------------------------------------------------------------------ */
-  var langDd = document.querySelectorAll('.lang-dd');
-  function closeLangDd(except) {
-    Array.prototype.forEach.call(langDd, function (d) { if (d !== except) d.open = false; });
+  var langDd = document.querySelector('.lang-dd');
+  var langBtn = langDd && langDd.querySelector('.lang-dd__btn');
+  var langLinks = langDd ? langDd.querySelectorAll('.lang-dd__list a') : [];
+
+  function setLangDd(open, focusBtn) {
+    if (!langDd) return;
+    langDd.classList.toggle('is-open', open);
+    langBtn.setAttribute('aria-expanded', String(open));
+    if (open && toggle && nav) setMenu(false);
+    if (!open && focusBtn) langBtn.focus();
   }
-  if (langDd.length) {
+  function closeLangDd() { if (langDd && langDd.classList.contains('is-open')) setLangDd(false); }
+
+  if (langDd && langBtn) {
+    langBtn.addEventListener('click', function () {
+      setLangDd(!langDd.classList.contains('is-open'));
+    });
     document.addEventListener('click', function (e) {
-      Array.prototype.forEach.call(langDd, function (d) {
-        if (d.open && !d.contains(e.target)) d.open = false;
-      });
+      if (!langDd.contains(e.target)) closeLangDd();
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      Array.prototype.forEach.call(langDd, function (d) {
-        if (d.open) { d.open = false; d.querySelector('summary').focus(); }
-      });
+    langDd.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !langDd.contains(e.relatedTarget)) closeLangDd();
     });
-    Array.prototype.forEach.call(langDd, function (d) {
-      d.addEventListener('toggle', function () {
-        if (d.open && toggle && nav) setMenu(false);
-      });
+    langDd.addEventListener('keydown', function (e) {
+      var open = langDd.classList.contains('is-open');
+      var i = Array.prototype.indexOf.call(langLinks, document.activeElement);
+      if (e.key === 'Escape' && open) {
+        e.preventDefault();
+        setLangDd(false, true);
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!open) setLangDd(true);
+        var next = e.key === 'ArrowDown' ? i + 1 : (i < 0 ? langLinks.length - 1 : i - 1);
+        langLinks[(next + langLinks.length) % langLinks.length].focus();
+      }
     });
   }
 

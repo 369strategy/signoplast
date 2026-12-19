@@ -669,10 +669,23 @@
     if (store(HINT_KEY)) return;                                   // already chose or closed
     if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent || '')) return;
     var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    // Visitor in Croatia (device time zone; no IP lookup) or reading a closely
+    // related language: Croatian is right for them, whatever the browser language.
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
+    var inCroatia = tz === 'Europe/Zagreb';
+    var readsCroatian = false;
+    for (var j = 0; j < prefs.length; j++) {
+      if (/^(hr|bs|sr|sh)\b/i.test(String(prefs[j]))) { readsCroatian = true; break; }
+    }
     var want = null;
-    for (var i = 0; i < prefs.length; i++) {
-      var code = String(prefs[i]).slice(0, 2).toLowerCase();
-      if (HINT[code]) { want = code; break; }                      // first language we offer
+    if (inCroatia || readsCroatian) {
+      want = 'hr';
+    } else {
+      for (var i = 0; i < prefs.length; i++) {
+        var code = String(prefs[i]).slice(0, 2).toLowerCase();
+        if (HINT[code]) { want = code; break; }                    // first language we offer
+      }
     }
     if (!want || want === pageLang) return;
     var link = document.querySelector('.lang-dd__list a[hreflang="' + want + '"]');
